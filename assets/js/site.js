@@ -85,7 +85,7 @@
   /* cursor badge */
   const cur = $('.cursor')
   if (cur && fine) {
-    const x = gsap.quickTo(cur, 'x', { duration: 0.45, ease: 'power3' }), y = gsap.quickTo(cur, 'y', { duration: 0.45, ease: 'power3' })
+    const x = gsap.quickTo(cur, 'x', { duration: 0.25, ease: 'power3' }), y = gsap.quickTo(cur, 'y', { duration: 0.25, ease: 'power3' })
     let mx = -100, my = -100, on = null
     addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; x(mx); y(my) })
     // The badge only exists over elements marked data-cursor (project images,
@@ -95,8 +95,8 @@
       const el = mx < 0 ? null : document.elementFromPoint(mx, my)
       const t = el && !el.closest('.nav, .lightbox') ? el.closest('[data-cursor]') : null
       if (t === on) return; on = t
-      if (t) { cur.textContent = t.dataset.cursor; gsap.to(cur, { scale: 1, duration: 0.45, ease: 'back.out(2)', overwrite: true }) }
-      else gsap.to(cur, { scale: 0, duration: 0.25, ease: 'power3.in', overwrite: true })
+      if (t) { cur.textContent = t.dataset.cursor; gsap.to(cur, { scale: 1, duration: 0.45, ease: 'back.out(2)', overwrite: 'auto' }) }
+      else gsap.to(cur, { scale: 0, duration: 0.25, ease: 'power3.in', overwrite: 'auto' })
     }
     addEventListener('mousemove', check)
     addEventListener('scroll', () => requestAnimationFrame(check), { passive: true })
@@ -129,10 +129,10 @@
   /* counters */
   $$('[data-count]').forEach(el => {
     const end = +el.dataset.count, o = { v: 0 }
-    if (reduce) return
-    el.textContent = '0'
+    // The real number stays in the page; it only counts up if it starts below the fold
+    if (reduce || el.getBoundingClientRect().top < innerHeight) return
     ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true,
-      onEnter: () => gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => (el.textContent = Math.round(o.v)) }) })
+      onEnter: () => gsap.fromTo(o, { v: 0 }, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => (el.textContent = Math.round(o.v)) }) })
   })
 
   /* ══ HERO ══ */
