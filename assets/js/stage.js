@@ -8,8 +8,8 @@
       const w = stage.clientWidth, h = stage.clientHeight
       if (w / h > 1.7) { canvas.style.transform = 'scale(' + w / 1600 + ')'; return }
       /* narrow (phone) stage: zoom in on the phone group and crop the empty sides */
-      const k = h / 900 * 1.12
-      canvas.style.transform = 'translate(' + (w / 2 - 720 * k) + 'px,' + (h / 2 - 450 * k) + 'px) scale(' + k + ')'
+      const k = h / 900 * 1.04
+      canvas.style.transform = 'translate(' + (w / 2 - 860 * k) + 'px,' + (h / 2 - 470 * k) + 'px) scale(' + k + ')'
     }
     fit()
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage)
