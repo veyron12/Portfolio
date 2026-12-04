@@ -40,3 +40,5 @@
 .st-hint { position: absolute; right: 20px; bottom: 16px; z-index: 2; color: var(--ink-3); pointer-events: none; }
 @media (hover: none), (max-width: 760px) { .st-hint { display: none } }
 @media (prefers-reduced-motion: reduce) { .st-plane, .st-phone { transition: none } .cs-stage.is-live .st-phone { animation: none } }
+/* Phone screens open in the viewer at phone width, so 2x exports stay sharp on Retina */
+.lightbox img[src*="/pn/"]:not([src*="desktop"]):not([src*="slide"]):not([src*="ds-c"]) { max-width: min(440px, 100%); }
