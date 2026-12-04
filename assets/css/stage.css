@@ -44,3 +44,6 @@
 .lightbox img[src*="/pn/"]:not([src*="desktop"]):not([src*="slide"]):not([src*="ds-c"]) { max-width: min(440px, 100%); }
 
 @media (max-width: 760px) { .cs-stage { aspect-ratio: 4 / 3 } }
+.st-still { display: none; }
+.cs-stage.is-still .st-canvas { display: none; }
+.cs-stage.is-still .st-still { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 54% 50%; }

@@ -4,6 +4,17 @@
   document.querySelectorAll('[data-stage]').forEach(stage => {
     const canvas = stage.querySelector('.st-canvas')
     const plane = stage.querySelector('.st-plane')
+    /* Phones and touch screens get the pre-rendered photo of this scene: live 3D
+       (preserve-3d, blur, stacked layers) renders unreliably in mobile browsers */
+    const still = document.createElement('img')
+    const slug = location.pathname.split('/').pop().replace(/\.html$/, '')
+    still.className = 'st-still'; still.alt = ''; still.decoding = 'async'
+    still.src = '../assets/img/pn/cover-' + slug + '.webp'
+    still.onerror = () => { stage.classList.remove('is-still'); still.remove() }
+    stage.appendChild(still)
+    const small = matchMedia('(hover: none), (max-width: 760px)')
+    const mode = () => stage.classList.toggle('is-still', small.matches)
+    mode(); small.addEventListener ? small.addEventListener('change', mode) : small.addListener(mode)
     const fit = () => {
       const w = stage.clientWidth, h = stage.clientHeight
       if (w / h > 1.7) { canvas.style.transform = 'scale(' + w / 1600 + ')'; return }
@@ -17,6 +28,7 @@
     if (reduce) return
     stage.classList.add('is-live')
     stage.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return
       const r = stage.getBoundingClientRect()
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5
       plane.style.setProperty('--rx', (56 - y * 8) + 'deg')
