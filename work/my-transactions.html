@@ -11,7 +11,7 @@
 <meta property="og:title" content="My Transactions — Harshal Rathod" />
 <meta property="og:description" content="Redesigning how employees and finance reviewers find, understand and manage corporate card transactions at Kodo." />
 <meta property="og:url" content="https://designbyharshal.netlify.app/work/my-transactions.html" />
-<meta property="og:image" content="https://designbyharshal.netlify.app/assets/og.jpg" />
+<meta property="og:image" content="https://designbyharshal.netlify.app/assets/img/og/my-transactions.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -68,7 +68,7 @@
       </div>
     </section>
     <section class="cs-sec">
-      <div class="cs-sec-h"><span class="mono">02</span><h2>Design Audit — Transaction List</h2></div>
+      <div class="cs-sec-h"><span class="mono">02</span><h2>Design audit: transaction list</h2></div>
       <div class="cs-sec-b">
         <p>The list forced users to scan every line — truncated merchant names, low-contrast dates, amounts with no visual weight, the unclear &#x27;Dr&#x27; terminology, and no search, filter, or sort to fall back on.</p>
         <div class="chips"><span class="chip">Truncated Names</span><span class="chip">Weak Hierarchy</span><span class="chip">Unclear &#x27;Dr&#x27; Term</span><span class="chip">No Search / Filter</span></div>
@@ -76,7 +76,7 @@
       </div>
     </section>
     <section class="cs-sec">
-      <div class="cs-sec-h"><span class="mono">03</span><h2>Design Audit — Transaction Details</h2></div>
+      <div class="cs-sec-h"><span class="mono">03</span><h2>Design audit: transaction details</h2></div>
       <div class="cs-sec-b">
         <p>In the details view, merchant name and amount weren&#x27;t prioritised, labels were redundant, the card number broke standard banking patterns, &#x27;NA&#x27; felt unfriendly, and key actions — upload, notes, raise dispute — didn&#x27;t look actionable. The whole hierarchy felt flat.</p>
         <div class="chips"><span class="chip">Flat Hierarchy</span><span class="chip">Redundant Labels</span><span class="chip">Hidden Actions</span><span class="chip">Unfriendly &#x27;NA&#x27;</span></div>
@@ -84,7 +84,7 @@
       </div>
     </section>
     <section class="cs-sec">
-      <div class="cs-sec-h"><span class="mono">04</span><h2>Problem Statement</h2></div>
+      <div class="cs-sec-h"><span class="mono">04</span><h2>The problem</h2></div>
       <div class="cs-sec-b">
         <p>Users of the My Transactions screen struggle to quickly find, understand, and manage their expense records — important details and key actions are not visually prioritised, leading to confusion, reduced trust, and slower management.</p>
         <p>How might we design the transactions list and details view so critical information stands out clearly and reduces cognitive load?</p>
@@ -92,13 +92,13 @@
       </div>
     </section>
     <section class="cs-sec">
-      <div class="cs-sec-h"><span class="mono">05</span><h2>The User</h2></div>
+      <div class="cs-sec-h"><span class="mono">05</span><h2>The user</h2></div>
       <div class="cs-sec-b">
         <p>Employees using corporate cards for business expenses — hotel bookings, rides, meals — who need to review their spends, upload receipts, and add context for compliance.</p>
       </div>
     </section>
     <section class="cs-sec">
-      <div class="cs-sec-h"><span class="mono">06</span><h2>Wireframes — Transaction List</h2></div>
+      <div class="cs-sec-h"><span class="mono">06</span><h2>Wireframes: transaction list</h2></div>
       <div class="cs-sec-b">
         <p>Explored multiple row layouts focusing on scannability, hierarchy, and efficiency — shortened merchant names for faster recognition, visible category for association, and the amount highlighted with a proper debit indicator. The selected layout puts the strongest emphasis on amount, the primary element users scan for, while keeping merchant name and category in balance.</p>
         <figure class="cs-fig" data-cursor="Zoom"><img src="../assets/img/mt-5.webp" alt="List item iterations" loading="lazy" decoding="async" width="1800" height="2096" /></figure>
@@ -107,33 +107,33 @@
       </div>
     </section>
     <section class="cs-sec">
-      <div class="cs-sec-h"><span class="mono">07</span><h2>Wireframes — Transaction Details</h2></div>
+      <div class="cs-sec-h"><span class="mono">07</span><h2>Wireframes: transaction details</h2></div>
       <div class="cs-sec-b">
         <p>The details view follows a natural mental model: how much → where &amp; when → from which card → prove it → explain it → fix if wrong. Merchant name, amount, and date sit upfront for instant validation; receipt is prioritised above notes for compliance; secondary actions stay visible but unobtrusive. Plus navigation to move between transactions without going back.</p>
         <figure class="cs-fig" data-cursor="Zoom"><img src="../assets/img/mt-7.webp" alt="Details view iterations" loading="lazy" decoding="async" width="1800" height="1234" /></figure>
       </div>
     </section>
     <section class="cs-sec">
-      <div class="cs-sec-h"><span class="mono">08</span><h2>Final Wireframe</h2></div>
+      <div class="cs-sec-h"><span class="mono">08</span><h2>Final wireframe</h2></div>
       <div class="cs-sec-b">
         <figure class="cs-fig tall" data-cursor="Zoom"><img src="../assets/img/mt-8.webp" alt="Final wireframe — list and details" loading="lazy" decoding="async" width="1800" height="5471" /></figure>
       </div>
     </section>
     <section class="cs-sec">
-      <div class="cs-sec-h"><span class="mono">09</span><h2>Visual Language</h2></div>
+      <div class="cs-sec-h"><span class="mono">09</span><h2>Visual language</h2></div>
       <div class="cs-sec-b">
         <figure class="cs-fig" data-cursor="Zoom"><img src="../assets/img/mt-9.webp" alt="Typography and colors" loading="lazy" decoding="async" width="1800" height="2227" /></figure>
       </div>
     </section>
     <section class="cs-sec">
-      <div class="cs-sec-h"><span class="mono">10</span><h2>Component Library</h2></div>
+      <div class="cs-sec-h"><span class="mono">10</span><h2>Component library</h2></div>
       <div class="cs-sec-b">
         <p>Every state designed — icons, merchant categories, buttons, approval statuses, filter chips, search, dropdowns, list rows, notes, and receipt uploads — including empty, default, and filled states.</p>
         <figure class="cs-fig" data-cursor="Zoom"><img src="../assets/img/mt-10.webp" alt="Component library" loading="lazy" decoding="async" width="1800" height="2106" /></figure>
       </div>
     </section>
     <section class="cs-sec">
-      <div class="cs-sec-h"><span class="mono">11</span><h2>Final UI — Split View</h2></div>
+      <div class="cs-sec-h"><span class="mono">11</span><h2>Final UI: split view</h2></div>
       <div class="cs-sec-b">
         <p>List on the left for fast scanning, details on the right for instant context — ideal for finance reviewers processing many transactions. Reviewers move through items without losing list context or filter state, bulk workflows get easier, and the master/detail structure makes summary vs. deep detail obvious.</p>
         <figure class="cs-fig tall" data-cursor="Zoom"><img src="../assets/img/mt-11.webp" alt="Split view UI" loading="lazy" decoding="async" width="1800" height="5069" /></figure>
