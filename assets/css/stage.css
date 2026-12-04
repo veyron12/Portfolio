@@ -42,3 +42,5 @@
 @media (prefers-reduced-motion: reduce) { .st-plane, .st-phone { transition: none } .cs-stage.is-live .st-phone { animation: none } }
 /* Phone screens open in the viewer at phone width, so 2x exports stay sharp on Retina */
 .lightbox img[src*="/pn/"]:not([src*="desktop"]):not([src*="slide"]):not([src*="ds-c"]) { max-width: min(440px, 100%); }
+
+@media (max-width: 760px) { .cs-stage { aspect-ratio: 4 / 3 } }

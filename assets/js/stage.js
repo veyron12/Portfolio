@@ -4,7 +4,13 @@
   document.querySelectorAll('[data-stage]').forEach(stage => {
     const canvas = stage.querySelector('.st-canvas')
     const plane = stage.querySelector('.st-plane')
-    const fit = () => { canvas.style.transform = 'scale(' + stage.clientWidth / 1600 + ')' }
+    const fit = () => {
+      const w = stage.clientWidth, h = stage.clientHeight
+      if (w / h > 1.7) { canvas.style.transform = 'scale(' + w / 1600 + ')'; return }
+      /* narrow (phone) stage: zoom in on the phone group and crop the empty sides */
+      const k = h / 900 * 1.04
+      canvas.style.transform = 'translate(' + (w / 2 - 860 * k) + 'px,' + (h / 2 - 470 * k) + 'px) scale(' + k + ')'
+    }
     fit()
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage)
     else addEventListener('resize', fit)
