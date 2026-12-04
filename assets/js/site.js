@@ -129,10 +129,10 @@
   /* counters */
   $$('[data-count]').forEach(el => {
     const end = +el.dataset.count, o = { v: 0 }
-    if (reduce) return
-    el.textContent = '0'
+    // The real number stays in the page; it only counts up if it starts below the fold
+    if (reduce || el.getBoundingClientRect().top < innerHeight) return
     ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true,
-      onEnter: () => gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => (el.textContent = Math.round(o.v)) }) })
+      onEnter: () => gsap.fromTo(o, { v: 0 }, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => (el.textContent = Math.round(o.v)) }) })
   })
 
   /* ══ HERO ══ */
