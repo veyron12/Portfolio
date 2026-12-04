@@ -286,7 +286,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .next { display: block; border-top: 1px solid var(--line); padding: clamp(64px, 8vw, 110px) 0; position: relative; }
 .next .mono { color: var(--ink-3); }
-.next-t { font-size: clamp(64px, 11vw, 190px); margin-top: 16px; transition: color .3s; }
+.next-t { font-size: clamp(40px, 11vw, 190px); overflow-wrap: anywhere; margin-top: 16px; transition: color .3s; }
 .next:hover .next-t { color: var(--accent); }
 
 .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(12,11,10,.94); display: none; overflow: auto; padding: 70px var(--gutter) 40px; cursor: zoom-out; }
