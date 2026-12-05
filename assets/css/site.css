@@ -222,10 +222,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .about-lede em { font-style: normal; background: var(--accent); color: var(--accent-ink); padding: 0 .18em; }
 .about p.body { color: var(--paper-ink-2); font-size: 17px; max-width: 58ch; margin-bottom: 18px; }
 .xp { margin-top: 48px; border-top: 1px solid rgba(21,19,17,.18); }
-.xp-row { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 16px; padding: 20px 0; border-bottom: 1px solid rgba(21,19,17,.18); align-items: baseline; }
+.xp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 132px; gap: 16px; padding: 20px 0; border-bottom: 1px solid rgba(21,19,17,.18); align-items: baseline; }
 .xp-co { font-family: var(--display); font-weight: 700; font-size: 18px; }
 .xp-role { color: var(--paper-ink-2); font-size: 15px; }
-.xp-when { font-family: var(--mono); font-size: 12px; color: var(--paper-ink-2); text-transform: uppercase; letter-spacing: .05em; }
+.xp-when { text-align: right; font-family: var(--mono); font-size: 12px; color: var(--paper-ink-2); text-transform: uppercase; letter-spacing: .05em; }
 .tools { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px; }
 .tools .chip { border-color: rgba(21,19,17,.22); color: var(--paper-ink); }
 
