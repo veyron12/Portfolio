@@ -326,6 +326,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .proof-item:nth-child(odd) { padding-left: 0; }
   .cs-grid { grid-template-columns: 1fr; }
   .xp-row { grid-template-columns: 1fr; gap: 4px; }
+  .xp-when { text-align: left; }
   .cs-sec-b p { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
